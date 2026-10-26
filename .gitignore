@@ -1,0 +1,36 @@
+# ==========================================
+# Microsoft Office & PDF Documents
+# ==========================================
+
+# Microsoft Word
+*.doc
+*.docx
+*.docm
+*.dotx
+*.dotm
+
+# Microsoft PowerPoint
+*.ppt
+*.pptx
+*.pptm
+*.potx
+*.potm
+*.ppsx
+
+# Microsoft Excel
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.xltx
+
+# Adobe PDF
+*.pdf
+
+# ==========================================
+# Office Temporary / Lock Files
+# (Created automatically when documents are open)
+# ==========================================
+~$*
+.~lock.*#
+*.tmp
