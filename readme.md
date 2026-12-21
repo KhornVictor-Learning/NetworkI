@@ -1,560 +1,1585 @@
-# 🌐 Networks I — Course Outline & Study Guide
+# Switch Configuration Commands
 
-> **Academic Program:** Institute of Technology of Cambodia (ITC) — Faculty of Information and Communication Technology (GIC)  
-> **Level / Term:** Year 4, Semester 1 (I4-GIC-S1)  
-> **Curriculum Alignment:** Cisco Networking Academy — CCNA: *Introduction to Networks* (ITN v7.0)  
-> **Course Directory:** `Networks I/`  
+## 1. CLI Modes & Navigation
 
----
+| Mode | Prompt | Enter Command |
+| :--- | :--- | :--- |
+| User EXEC | `Switch>` | Default after login |
+| Privileged EXEC | `Switch#` | `enable` |
+| Global Configuration | `Switch(config)#` | `configure terminal` (`conf t`) |
+| Interface Configuration | `Switch(config-if)#` | `interface fa0/1` |
+| Interface Range | `Switch(config-if-range)#` | `interface range fa0/1 - 5` |
+| VLAN Configuration | `Switch(config-vlan)#` | `vlan 10` |
+| Line Configuration | `Switch(config-line)#` | `line console 0` / `line vty 0 15` |
+| DHCP Pool Configuration | `Switch(dhcp-config)#` | `ip dhcp pool POOL_NAME` |
 
-## 📑 Table of Contents
+### Navigation & Shortcuts
 
-1. [Course Overview](#-course-overview)
-2. [Module Roadmap & Summary Table](#-module-roadmap--summary-table)
-3. [Detailed Module Breakdown](#-detailed-module-breakdown)
-   - [Module 1: Networking Today](#module-1-networking-today)
-   - [Module 2: Basic Switch and End Device Configuration](#module-2-basic-switch-and-end-device-configuration)
-   - [Module 3: Protocols and Models](#module-3-protocols-and-models)
-   - [Module 4: Physical Layer](#module-4-physical-layer)
-   - [Module 5: Number Systems](#module-5-number-systems)
-   - [Module 6: Data Link Layer](#module-6-data-link-layer)
-   - [Module 7: Ethernet Switching](#module-7-ethernet-switching)
-   - [Module 8: Network Layer](#module-8-network-layer)
-4. [OSI & TCP/IP Layer Reference](#-osi--tcpip-layer-reference)
-5. [Cisco IOS Command Quick Reference](#-cisco-ios-command-quick-reference)
-6. [Hands-On Labs & Packet Tracer Checklist](#-hands-on-labs--packet-tracer-checklist)
-7. [Recommended Software & Tools](#-recommended-software--tools)
-
----
-
-## 📘 Course Overview
-
-**Networks I** introduces the architecture, structure, functions, components, and models of the Internet and computer networks. The course progresses through the lower layers of the OSI and TCP/IP models—from the physical transmission media and number systems, through data link framing and Layer 2 switching, up to Layer 3 network routing and IP addressing.
-
-### Key Learning Outcomes
-- Understand how modern networks operate, their architectures, topologies, and basic security considerations.
-- Configure and secure Cisco network switches and end devices using the Cisco IOS Command-Line Interface (CLI).
-- Explain network protocols, standards, and the encapsulation/de-encapsulation flow across OSI and TCP/IP models.
-- Differentiate network transmission media (copper UTP/STP, fiber optic, and wireless) and their physical constraints.
-- Master binary, decimal, and hexadecimal number conversions essential for IPv4 and IPv6 addressing.
-- Analyze Ethernet framing, MAC address resolution, switch forwarding mechanisms, and MAC address tables.
-- Examine IPv4 and IPv6 packet structures, host routing decisions, and default gateway operations.
-
----
-
-## 🗺️ Module Roadmap & Summary Table
-
-| Module | Title | Primary Focus | Slides | PDF Slide Deck |
-| :---: | :--- | :--- | :---: | :--- |
-| **01** | **Networking Today** | Network components, representations, LANs/WANs, trends, and security | 61 | [📄 ITN_Module_1.pdf](M1-Network%20Today/ITN_Module_1.pdf) |
-| **02** | **Basic Switch & End Device Config** | Cisco IOS CLI navigation, basic security, SVI configuration, and connectivity verification | 62 | [📄 ITN_Module_2.pdf](M2-Basic%20Switch%20and%20End%20Device%20Configure/ITN_Module_2.pdf) |
-| **03** | **Protocols and Models** | Communication rules, protocol suites, OSI vs. TCP/IP models, and data encapsulation | 66 | [📄 ITN_Module_3.pdf](M3-Protocols%20and%20Models/ITN_Module_3.pdf) |
-| **04** | **Physical Layer** | Physical media (Copper, UTP, Fiber, Wireless), signaling, encoding, and cabling standards | 45 | [📄 ITN_Module_4.pdf](M4-Protocols%20and%20Models/ITN_Module_4.pdf) |
-| **05** | **Number Systems** | Positional notation, Decimal-to-Binary, Binary-to-Decimal, and Hexadecimal conversions | 23 | [📄 ITN_Module_5.pdf](M5-Numbers%20Systems/ITN_Module_5.pdf) |
-| **06** | **Data Link Layer** | Media Access Control (MAC), LLC, physical/logical topologies, CSMA/CD, CSMA/CA, and frame structure | 27 | [📄 ITN_Module_6.pdf](M6-Data%20Link%20Layer/ITN_Module_6.pdf) |
-| **07** | **Ethernet Switching** | Ethernet frame format, MAC addresses, switch MAC table operations, and frame forwarding methods | 39 | [📄 ITN_Module_7.pdf](M7-Ethernet%20Switching/ITN_Module_7.pdf) |
-| **08** | **Network Layer** | IPv4 & IPv6 packet headers, host routing decisions, default gateways, and router routing tables | 41 | [📄 ITN_Module_8.pdf](M8-Network%20Layer/ITN_Module_8.pdf) |
-
----
-
-## 🔍 Detailed Module Breakdown
-
-### Module 1: Networking Today
-* **PDF File:** [ITN_Module_1.pdf](M1-Network%20Today/ITN_Module_1.pdf) (61 slides)
-* **Module Objective:** Explain the advances in modern technologies and how networks support human communication, global collaboration, and business operations.
-
-#### Topics & Learning Objectives
-* **1.1 Networks Affect Our Lives:** Impact of network connectivity on everyday life, global collaboration, and learning.
-* **1.2 Network Components:**
-  * **End Devices (Hosts):** Clients and servers; peer-to-peer (P2P) networking vs. client-server models.
-  * **Intermediary Devices:** Switches, wireless access points (APs), routers, firewalls, and their roles in regenerating and directing data.
-  * **Network Media:** Copper cables, fiber-optic cables, and wireless electromagnetic transmission.
-* **1.3 Network Representations and Topologies:**
-  * Standard Cisco iconography for hosts, switches, routers, and media.
-  * **Physical Topology Diagrams:** Cable installation, physical port locations, and room/rack layouts.
-  * **Logical Topology Diagrams:** IP addressing schemes, VLAN designations, and logical pathways.
-* **1.4 Common Types of Networks:**
-  * Classification by geographical size: Local Area Network (LAN), Wide Area Network (WAN), WLAN, SAN, CAN, MAN.
-  * The Internet (world-wide network of networks), Intranets (private internal), and Extranets (controlled access for partners/vendors).
-* **1.5 Internet Connections:**
-  * Home/Small Office: Cable broadband, DSL (Digital Subscriber Line), Cellular (4G/5G), Satellite, Dial-up telephone.
-  * Enterprise/Business: Dedicated Leased Lines (T1/E1, T3/E3), Metro Ethernet, Business DSL, Satellite.
-* **1.6 Reliable Networks:**
-  * The four foundational pillars: **Fault Tolerance** (redundancy), **Scalability** (growth without performance loss), **Quality of Service (QoS)** (traffic prioritization), and **Security** (Confidentiality, Integrity, Availability - CIA).
-* **1.7 Network Trends:**
-  * Bring Your Own Device (BYOD), online collaboration platforms (Cisco WebEx, Zoom), video communication, cloud computing (Private, Public, Hybrid, Community clouds).
-  * Smart home technology, Powerline networking (HomePlug standard), and Wireless Internet Service Providers (WISP).
-* **1.8 Network Security:**
-  * Threats: Viruses, worms, Trojan horses, spyware, zero-day attacks, denial of service (DoS/DDoS), data intercept, identity theft.
-  * Solutions: Antivirus/antispyware, stateful firewalls, Access Control Lists (ACLs), Intrusion Prevention Systems (IPS), Virtual Private Networks (VPNs).
-* **1.9 The IT Professional:**
-  * Cisco Certified Network Associate (CCNA) certification path, Cisco Networking Academy learning ecosystem, and career paths.
-
-#### Practical Activities & Labs
-* **Video:** *The Cisco Networking Academy Learning Experience*
-* **Video:** *Download and Install Cisco Packet Tracer*
-* **Video:** *Getting Started in Cisco Packet Tracer*
-* **Packet Tracer:** *Network Representation* (Navigating topologies, identifying device icons and media types)
-* **Lab:** *Researching IT and Networking Job Opportunities*
-
----
-
-### Module 2: Basic Switch and End Device Configuration
-* **PDF File:** [ITN_Module_2.pdf](M2-Basic%20Switch%20and%20End%20Device%20Configure/ITN_Module_2.pdf) (62 slides)
-* **Module Objective:** Implement initial settings including passwords, IP addressing, and default gateway parameters on a network switch and end devices.
-
-#### Topics & Learning Objectives
-* **2.1 Cisco IOS Access:**
-  * Operating systems: Firmware vs. Cisco IOS (Internetwork Operating System).
-  * Methods of access: Console port (out-of-band management with rollover/console cable), Secure Shell (SSH - in-band encrypted), Telnet (in-band plaintext/insecure), and AUX port.
-  * Terminal emulation applications: PuTTY, Tera Term, SecureCRT.
-* **2.2 IOS Navigation:**
-  * Hierarchical command modes:
-    * **User EXEC Mode** (`Switch>`): Limited basic monitoring and view-only commands.
-    * **Privileged EXEC Mode** (`Switch#`): Full execution access, debugging, configuration export.
-    * **Global Configuration Mode** (`Switch(config)#`): System-wide configurations.
-    * **Sub-Configuration Modes:** Line configuration (`Switch(config-line)#`), Interface configuration (`Switch(config-if)#`), VLAN configuration.
-* **2.3 The Command Structure:**
-  * Command syntax: `Prompt` + `Command` + `Space` + `Keyword / Argument`.
-  * Context-Sensitive Help (`?`), auto-completion with `Tab`, error syntax indicators (`^`).
-  * Shortcut hotkeys: `Ctrl+C` (cancel command/interrupt), `Ctrl+Z` (return to privileged mode), `Up Arrow` (history buffer).
-* **2.4 Basic Device Configuration:**
-  * Setting device hostname (`hostname <name>`).
-  * Securing Privileged EXEC mode (`enable secret <password>`).
-  * Securing User EXEC access via Console (`line console 0` -> `password <pass>` -> `login`).
-  * Securing remote access via VTY lines (`line vty 0 15` -> `password <pass>` -> `login`).
-  * Encrypting plaintext passwords in configuration files (`service password-encryption`).
-  * Configuring legal notification banners (`banner motd # Authorized Access Only! #`).
-* **2.5 Save Configurations:**
-  * Primary configuration files:
-    * `running-config`: Stored in volatile RAM (lost upon reboot).
-    * `startup-config`: Stored in non-volatile NVRAM (persists across reboots).
-  * Command to save: `copy running-config startup-config` (or `write memory`).
-  * Discarding unwanted changes: `reload` or `erase startup-config`.
-  * Backing up and restoring configurations via text files and terminal logging.
-* **2.6 Ports and Addresses:**
-  * IP addresses, subnet masks, default gateway roles.
-  * Ethernet physical interfaces: FastEthernet (100 Mbps), GigabitEthernet (1 Gbps).
-* **2.7 Configure IP Addressing:**
-  * Static IPv4 assignment vs. Dynamic Host Configuration Protocol (DHCP) on end devices.
-  * Switch management interface configuration via Switch Virtual Interface (SVI):
-    * `interface vlan 1` -> `ip address <ip> <subnet-mask>` -> `no shutdown`.
-    * Configuring the switch default gateway: `ip default-gateway <ip>`.
-* **2.8 Verify Connectivity:**
-  * Testing Layer 3 reachability using `ping <ip-address>`.
-
-#### Practical Activities & Labs
-* **Packet Tracer:** *Navigate the IOS*
-* **Lab:** *Navigate the IOS by Using Tera Term for Console Access*
-* **Packet Tracer:** *Configure Initial Switch Settings*
-* **Packet Tracer:** *Implement Basic Connectivity*
-
----
-
-### Module 3: Protocols and Models
-* **PDF File:** [ITN_Module_3.pdf](M3-Protocols and Models/ITN_Module_3.pdf) (66 slides)
-* **Module Objective:** Explain how network protocols enable devices to access local and remote network resources.
-
-#### Topics & Learning Objectives
-* **3.1 The Rules of Communication:**
-  * Communication requirements: Identified sender and receiver, common language and grammar, speed and timing of delivery, confirmation/acknowledgment requirements.
-  * Message Encoding, Formatting, and Encapsulation.
-  * Message Size: Segmenting large data streams into manageable chunks.
-  * Message Timing: Flow control, response timeout, and access methods.
-  * Message Delivery Options: **Unicast** (one-to-one), **Multicast** (one-to-many selected), **Broadcast** (one-to-all).
-* **3.2 Protocols:**
-  * Protocol functions: Addressing, reliability, flow control, sequencing, error detection, and application interface.
-  * Interaction between protocols: Network layer, transport layer, and application layer working cooperatively.
-* **3.3 Protocol Suites:**
-  * Evolution of suites: TCP/IP, OSI suite, AppleTalk, Novell NetWare.
-  * The TCP/IP Protocol Suite:
-    * *Application:* HTTP, DNS, DHCP, FTP, SMTP, POP3, IMAP.
-    * *Transport:* TCP, UDP.
-    * *Internet:* IPv4, IPv6, ICMPv4, ICMPv6, ARP, routing protocols (OSPF, BGP).
-    * *Network Access:* Ethernet, WLAN, PPP, Frame Relay.
-* **3.4 Standards Organizations:**
-  * The importance of vendor-neutral open standards for interoperability.
-  * Internet Governance: Internet Society (ISOC), Internet Architecture Board (IAB), Internet Engineering Task Force (IETF), Internet Research Task Force (IRTF), ICANN, IANA.
-  * Electronic and Telecom Standards: IEEE (802.3 Ethernet, 802.11 Wi-Fi), ISO, ITU-T, TIA, EIA.
-* **3.5 Reference Models:**
-  * **OSI 7-Layer Reference Model:** Application (L7), Presentation (L6), Session (L5), Transport (L4), Network (L3), Data Link (L2), Physical (L1).
-  * **TCP/IP 4-Layer Architecture Model:** Application, Transport, Internet, Network Access.
-  * Comparing OSI and TCP/IP models: Layer mapping and conceptual differences.
-* **3.6 Data Encapsulation:**
-  * Segmentation benefits: Multiplexing multiple conversations, increased efficiency and reliability.
-  * **Protocol Data Units (PDUs):**
-    * Layer 7-5: Data
-    * Layer 4: **Segment** (adds Source/Destination Port numbers)
-    * Layer 3: **Packet** (adds Source/Destination IP addresses)
-    * Layer 2: **Frame** (adds Source/Destination Physical MAC addresses + Trailer FCS)
-    * Layer 1: **Bits** (physical media signaling)
-  * The De-encapsulation process when data is received.
-* **3.7 Data Access:**
-  * Layer 3 Logical Addresses (Source IP, Destination IP) vs. Layer 2 Physical Addresses (Source MAC, Destination MAC).
-  * Communicating on the **same local network**: Direct MAC address resolution via ARP.
-  * Communicating to a **remote network**: Destination IP remains the final host; Destination MAC is set to the **Default Gateway** (router interface).
-
-#### Practical Activities & Labs
-* **Lab:** *Researching Networking Standards*
-* **Packet Tracer:** *Investigate the TCP/IP and OSI Models in Action*
-* **Lab:** *Install Wireshark*
-* **Lab:** *Use Wireshark to View Network Traffic*
-
----
-
-### Module 4: Physical Layer
-* **PDF File:** [ITN_Module_4.pdf](M4-Protocols and Models/ITN_Module_4.pdf) (45 slides)
-  *(Note: Stored in directory `M4-Protocols and Models`)*
-* **Module Objective:** Explain how physical layer protocols, services, and network media support communications across data networks.
-
-#### Topics & Learning Objectives
-* **4.1 Purpose of the Physical Layer:**
-  * Role of Layer 1: Encoding binary digits (`0`s and `1`s) into physical signals and transmitting them across local media.
-  * Physical connections: Network Interface Cards (NICs), physical transceivers, and media types.
-* **4.2 Physical Layer Characteristics:**
-  * Physical Layer Standards: Governed by ISO, TIA/EIA, ITU-T, ANSI, IEEE.
-  * Functional components: Physical hardware, encoding schemes (Manchester, Non-Return to Zero - NRZ, 4B/5B, 8B/10B), and signaling methods (electrical voltage, light pulses, RF modulation).
-  * Metrics:
-    * **Bandwidth:** Theoretical maximum capacity of a medium (bps, Kbps, Mbps, Gbps).
-    * **Throughput:** Actual measure of transfer over a given period.
-    * **Goodput:** Usable application data transferred (Throughput minus protocol overhead and retransmissions).
-    * **Latency:** Delay time for data to travel from origin to destination.
-* **4.3 Copper Cabling:**
-  * Inherent physical challenges: Signal attenuation (loss over distance), Electromagnetic Interference (EMI), Radio Frequency Interference (RFI), and Crosstalk.
-  * Copper media types:
-    * **Unshielded Twisted-Pair (UTP):** Most common LAN cabling; relies on cancellation via twisted pairs.
-    * **Shielded Twisted-Pair (STP):** Outer foil/braided shielding provides greater noise protection; requires proper grounding.
-    * **Coaxial Cable:** Central copper conductor, dielectric insulator, woven copper braid, and plastic jacket (used in cable Internet and legacy networks).
-* **4.4 UTP Cabling:**
-  * Standards and ratings: Category 3 (Voice), Category 5 / 5e (100 Mbps - 1 Gbps), Category 6 (1 - 10 Gbps up to 55m), Category 6a (10 Gbps up to 100m).
-  * Connectors: RJ-45 plug and jack.
-  * Wiring Standards (TIA/EIA-568):
-    * **T568A Pinout:** White/Green, Green, White/Orange, Blue, White/Blue, Orange, White/Brown, Brown.
-    * **T568B Pinout:** White/Orange, Orange, White/Green, Blue, White/Blue, Green, White/Brown, Brown.
-  * Cable types:
-    * **Straight-Through:** T568A-to-T568A or T568B-to-T568B (connects dissimilar devices: Host-to-Switch, Switch-to-Router).
-    * **Crossover:** T568A-to-T568B (connects like devices: Switch-to-Switch, Host-to-Host; largely superseded by Auto-MDIX).
-* **4.5 Fiber-Optic Cabling:**
-  * Advantages over copper: Complete immunity to EMI/RFI, dramatically lower attenuation, higher bandwidth, longer distance reach.
-  * Cable Construction: Core (glass/plastic), Cladding (refracts light back into core), Buffer/Jacket.
-  * Types of fiber:
-    * **Single-Mode Fiber (SMF):** Small core (~9 microns), laser light source, single ray path, long-distance telco and backbone connections.
-    * **Multi-Mode Fiber (MMF):** Larger core (50–62.5 microns), LED light source, multiple ray paths, modal dispersion limits distance; common in enterprise LANs/data centers.
-  * Common connectors: ST (Straight-Tip), SC (Subscriber Connector), LC (Lucent Connector), Duplex LC.
-* **4.6 Wireless Media:**
-  * Transmission via radio frequencies (RF) and microwaves; challenges include coverage area, interference, security vulnerability, and shared medium contention.
-  * Wireless Standards:
-    * **IEEE 802.11 (Wi-Fi):** Wireless Local Area Network.
-    * **IEEE 802.15 (Bluetooth):** Wireless Personal Area Network (WPAN).
-    * **IEEE 802.16 (WiMAX):** Broadband wireless access.
-    * **Zigbee / Z-Wave:** Low-data rate IoT device networks.
-  * Wireless LAN Hardware: Wireless Access Points (APs) and Wireless NIC adapters.
-
-#### Practical Activities & Labs
-* **Packet Tracer:** *Connect a Wired and Wireless LAN*
-* **Lab:** *View Wired and Wireless NIC Information*
-* **Packet Tracer:** *Connect the Physical Layer*
-
----
-
-### Module 5: Number Systems
-* **PDF File:** [ITN_Module_5.pdf](M5-Numbers Systems/ITN_Module_5.pdf) (23 slides)
-* **Module Objective:** Calculate numbers between decimal, binary, and hexadecimal systems to build the mathematical foundation for IPv4 and IPv6 addressing.
-
-#### Topics & Learning Objectives
-* **5.1 Binary Number System:**
-  * Base-2 positional notation: Using only digits `0` and `1`.
-  * Byte weighting values (8-bit octet): $2^7=128$, $2^6=64$, $2^5=32$, $2^4=16$, $2^3=8$, $2^2=4$, $2^1=2$, $2^0=1$.
-  * Conversion techniques:
-    * **Binary to Decimal:** Summing active bit position values (e.g., `11000000` $\rightarrow 128 + 64 = 192$).
-    * **Decimal to Binary:** Successive subtraction of power-of-two positional values.
-  * Application: IPv4 addresses representation in dotted-decimal format (e.g., `192.168.1.1` $\leftrightarrow$ `11000000.10101000.00000001.00000001`).
-* **5.2 Hexadecimal Number System:**
-  * Base-16 numbering system: Digits `0` through `9` and letters `A` through `F` ($A=10, B=11, C=12, D=13, E=14, F=15$).
-  * Grouping 4 binary bits into 1 hexadecimal digit (a 4-bit nibble).
-  * Conversion methods:
-    * Decimal to Hexadecimal and Hexadecimal to Decimal.
-    * Binary to Hexadecimal (splitting bytes into 4-bit groups, e.g., `1101 0110` $\rightarrow$ `D6`).
-  * Application: MAC addresses (48 bits / 12 hex digits) and IPv6 addresses (128 bits / 32 hex digits grouped into 8 hextets).
-
-#### Practical Activities & Videos
-* **Video:** *Convert Between Binary and Decimal Numbering Systems*
-* **Video:** *Converting Between Hexadecimal and Decimal Systems*
-* **Interactive Exercises:** Binary and Hexadecimal conversion drill exercises.
-
----
-
-### Module 6: Data Link Layer
-* **PDF File:** [ITN_Module_6.pdf](M6-Data Link Layer/ITN_Module_6.pdf) (27 slides)
-* **Module Objective:** Explain how Media Access Control (MAC) in the data link layer supports communication across local network media.
-
-#### Topics & Learning Objectives
-* **6.1 Purpose of the Data Link Layer:**
-  * Role of Layer 2: Bridging software applications/network protocols and physical hardware media.
-  * IEEE 802 LAN/MAN Sublayers:
-    * **Logical Link Control (LLC - IEEE 802.2):** Communicates with the Network layer (Layer 3) above; identifies which network layer protocol is encapsulated.
-    * **Media Access Control (MAC - IEEE 802.3 / 802.11):** Communicates with the Physical layer (Layer 1) below; handles data encapsulation and media access control.
-* **6.2 Topologies & Media Access:**
-  * **Physical Topologies:** Actual hardware layout, cabling pathways, and equipment placement.
-  * **Logical Topologies:** Virtual data paths, addressing, and transmission methods.
-  * WAN Topologies: Point-to-Point (direct link), Hub and Spoke (star WAN), Full/Partial Mesh.
-  * LAN Topologies: Star topology, Extended Star (hierarchical), Legacy Bus, and Legacy Ring.
-  * Duplex Modes:
-    * **Half-Duplex:** Both devices can send and receive, but only one direction at a time (e.g., legacy hub-based Ethernet, walkie-talkies).
-    * **Full-Duplex:** Both devices can transmit and receive simultaneously (modern switched Ethernet).
-  * Media Access Control Methods:
-    * **Contention-Based Access:** Devices compete for the medium.
-      * *CSMA/CD (Carrier Sense Multiple Access with Collision Detection):* Used on legacy half-duplex Ethernet; monitors bus and executes backoff algorithm upon collision.
-      * *CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance):* Used on 802.11 Wi-Fi; reserves the channel before transmission.
-    * **Controlled Access:** Deterministic access where each device has its allocated time slot (e.g., Token Ring).
-* **6.3 Data Link Frame:**
-  * Standard frame structure:
-    * **Header:** Frame start indicator, addressing (source & destination physical MAC addresses), type/length field, control flags.
-    * **Data:** The encapsulated Layer 3 packet.
-    * **Trailer:** Frame Check Sequence (FCS) containing a Cyclic Redundancy Check (CRC) to detect bit corruption during transit.
-  * Layer 2 vs. Layer 3 Addresses: Layer 2 addresses are local to the current link and change at every router hop; Layer 3 IP addresses remain constant end-to-end.
-
-#### Practical Activities & Labs
-* **Syntax Checker & Quiz:** Data Link layer frame analysis and topology comparison.
-
----
-
-### Module 7: Ethernet Switching
-* **PDF File:** [ITN_Module_7.pdf](M7-Ethernet Switching/ITN_Module_7.pdf) (39 slides)
-* **Module Objective:** Explain how Ethernet works in a switched network, how switches build MAC address tables, and how frames are forwarded.
-
-#### Topics & Learning Objectives
-* **7.1 Ethernet Frame:**
-  * Standard IEEE 802.3 Ethernet frame fields:
-    * **Preamble (7 bytes) & Start Frame Delimiter / SFD (1 byte):** Clock synchronization and start-of-frame notification.
-    * **Destination MAC Address (6 bytes):** Receiver physical address.
-    * **Source MAC Address (6 bytes):** Sender physical address.
-    * **EtherType / Length (2 bytes):** Identifies upper-layer protocol (e.g., `0x0800` for IPv4, `0x86DD` for IPv6, `0x0806` for ARP).
-    * **Data / Payload (46 to 1500 bytes):** Encapsulated L3 packet.
-    * **Frame Check Sequence / FCS (4 bytes):** 32-bit CRC error detection.
-  * Frame Size Boundaries:
-    * Minimum frame size: **64 bytes** (frames < 64 bytes are dropped as "collision fragments" or **Runt frames**).
-    * Maximum standard frame size: **1518 bytes** (frames > 1518 bytes are **Giant frames** or Jumbo frames).
-* **7.2 Ethernet MAC Address:**
-  * 48-bit binary value expressed as 12 hexadecimal digits (e.g., `00:1A:2B:3C:4D:5E`).
-  * Structure:
-    * First 24 bits (3 bytes): **Organizationally Unique Identifier (OUI)** assigned by IEEE to the hardware manufacturer.
-    * Last 24 bits (3 bytes): Vendor-assigned serial number.
-  * Frame Transmission Types:
-    * **Unicast:** Sent to a unique host NIC.
-    * **Broadcast:** Sent to all hosts on the local network; MAC address is `FF-FF-FF-FF-FF-FF`.
-    * **Multicast:** Sent to a group of interested hosts; IPv4 multicast MAC addresses begin with `01-00-5E`.
-* **7.3 The MAC Address Table (CAM Table):**
-  * Switch forwarding logic:
-    1. **Learn:** Switch inspects the **Source MAC** of incoming frames; if not present in the table, it records the Source MAC and incoming port with an aging timer.
-    2. **Forward / Filter:** Switch inspects the **Destination MAC**:
-       * If Destination is known (in table): Forwards out only the specific mapped port.
-       * If Destination is unknown: **Floods** the frame out all active ports except the ingress port.
-       * If Broadcast or Multicast: Floods out all ports except the ingress port.
-  * Refreshing and aging out table entries (default timer: typically 300 seconds).
-* **7.4 Switch Speeds and Forwarding Methods:**
-  * Frame forwarding switching methods:
-    * **Store-and-Forward:** Receives the entire frame, computes the CRC/FCS to ensure zero errors, then forwards. Guarantees high error-free reliability. (Required for QoS).
-    * **Cut-Through:** Forwards the frame immediately after reading the destination address.
-      * *Fast-Forward Switching:* Lowest latency; starts forwarding immediately after reading destination MAC.
-      * *Fragment-Free Switching:* Reads first 64 bytes before forwarding to filter out collision runts.
-  * Memory Buffering on Switches: Port-based memory buffering vs. Shared memory buffering.
-  * Port Settings: Speed (10/100/1000 Mbps), Duplex (Half/Full), and **Auto-MDIX** (automatically detects required cable pinout).
-
-#### Practical Activities & Labs
-* **Lab:** *Use Wireshark to Examine Ethernet Frames*
-* **Lab:** *View Network Device MAC Addresses*
-* **Video:** *MAC Address Tables on Connected Switches*
-* **Video:** *Sending the Frame to the Default Gateway*
-* **Lab:** *View the Switch MAC Address Table* (`show mac address-table`)
-
----
-
-### Module 8: Network Layer
-* **PDF File:** [ITN_Module_8.pdf](M8-Network Layer/ITN_Module_8.pdf) (41 slides)
-* **Module Objective:** Explain how the network layer uses IP protocols for reliable communications, how packets are formatted, and how hosts and routers make forwarding decisions.
-
-#### Topics & Learning Objectives
-* **8.1 Network Layer Characteristics:**
-  * Core operations: Addressing end devices, Encapsulation, Routing, and De-encapsulation.
-  * Fundamental Characteristics of IP (IPv4 and IPv6):
-    * **Connectionless:** No dedicated connection is established before transmitting; receiver does not pre-acknowledge sender.
-    * **Best Effort:** Delivery is not guaranteed; IP provides no native retransmission or error recovery (delegated to Layer 4 TCP).
-    * **Media Independent:** Operates independently of the underlying physical transmission media.
-  * Maximum Transmission Unit (MTU): Determined by Layer 2 data link; triggers IP fragmentation if packet size exceeds MTU.
-* **8.2 IPv4 Packet:**
-  * Major header fields (Minimum 20 bytes up to 60 bytes with options):
-    * **Version (4 bits):** Identifies packet format as IPv4 (`0100`).
-    * **Internet Header Length / IHL (4 bits):** Length of IP header in 32-bit words.
-    * **Differentiated Services / DS (8 bits):** QoS classification (DSCP and ECN).
-    * **Total Length (16 bits):** Entire packet length (header + payload).
-    * **Identification, Flags, Fragment Offset:** Manages packet fragmentation and reassembly.
-    * **Time to Live / TTL (8 bits):** Hop counter decremented by 1 at each router; prevents packets from looping infinitely (discards packet with ICMP Time Exceeded when TTL reaches 0).
-    * **Protocol (8 bits):** Identifies encapsulated L4 protocol (`6` = TCP, `17` = UDP, `1` = ICMP).
-    * **Header Checksum (16 bits):** Detects corruption in the IPv4 header only.
-    * **Source IPv4 Address (32 bits):** Originating host address.
-    * **Destination IPv4 Address (32 bits):** Final destination host address.
-* **8.3 IPv6 Packet:**
-  * Limitations driving IPv6: IPv4 address exhaustion, NAT complexity causing application limitations, lack of true end-to-end addressing.
-  * IPv6 Enhancements: 128-bit address space ($3.4 \times 10^{38}$ addresses), streamlined 40-byte fixed header, eliminated checksum for faster processing, hierarchical address design.
-  * IPv6 Header Fields:
-    * **Version (4 bits):** Set to `0110` (6).
-    * **Traffic Class (8 bits):** Equivalent to IPv4 DiffServ for QoS.
-    * **Flow Label (20 bits):** Labels sequences of packets needing identical handling.
-    * **Payload Length (16 bits):** Length of payload following the 40-byte fixed header.
-    * **Next Header (8 bits):** Equivalent to IPv4 Protocol field; points to next protocol or Extension Header.
-    * **Hop Limit (8 bits):** Replaces IPv4 TTL; decremented by 1 at each router hop.
-    * **Source IPv6 Address (128 bits):** Originating IPv6 host address.
-    * **Destination IPv6 Address (128 bits):** Destination IPv6 host address.
-* **8.4 How a Host Routes:**
-  * Host forwarding decision logic:
-    1. **To Itself:** Loopback interface (`127.0.0.1` for IPv4, `::1` for IPv6).
-    2. **To Local Host:** Destination is on the same local subnet (uses ARP / ICMPv6 Neighbor Discovery).
-    3. **To Remote Host:** Destination is on an outside network (must forward to Default Gateway).
-  * **Default Gateway:** The local router interface IP; routes packets outside the local subnet and possesses a local routing table.
-  * Inspecting Host Routing Tables: Windows command `route print` or `netstat -r`.
-* **8.5 Introduction to Routing:**
-  * Router packet forwarding mechanics:
-    1. Receives frame on ingress interface.
-    2. De-encapsulates Layer 2 frame and verifies FCS.
-    3. Examines destination IP address in Layer 3 header.
-    4. Searches routing table for the longest prefix match.
-    5. Re-encapsulates packet into new Layer 2 frame for egress link and forwards out interface.
-  * Router Routing Table Entries:
-    * **Directly Connected Networks (`C`):** Automatically added when interface is active (`up/up`) with an IP address.
-    * **Local Interface Routes (`L`):** Specific `/32` host address of the router interface.
-    * **Remote Networks:** Learned statically (`S`) configured by administrator, or dynamically (`O` for OSPF, `D` for EIGRP).
-    * **Default Route (`*`):** Gateway of last resort (`0.0.0.0/0`).
-
-#### Practical Activities & Labs
-* **Video:** *Sample IPv4 Headers in Wireshark*
-* **Video:** *Sample IPv6 Headers in Wireshark*
-* **Video:** *IPv4 Router Routing Tables*
-* **Hands-on Analysis:** Using `tracert`, `ping`, and inspecting routing tables with `netstat -r` / `show ip route`.
-
----
-
-## 📊 OSI & TCP/IP Layer Reference
-
-| OSI Layer # | OSI Layer Name | TCP/IP Layer | PDU Name | Typical Addressing / Identifiers | Common Protocols & Technologies |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| **7** | **Application** | <br>**Application** | <br>Data | User data / Application semantics | HTTP, HTTPS, DNS, DHCP, FTP, SSH, SMTP |
-| **6** | **Presentation** | | | Compression, Encryption, Data formatting | SSL/TLS, JPEG, GIF, MPEG, ASCII |
-| **5** | **Session** | | | Dialogue & connection session state | RPC, NetBIOS, Sockets |
-| **4** | **Transport** | **Transport** | **Segment** | Port numbers (Source / Destination) | TCP (connection-oriented), UDP (connectionless) |
-| **3** | **Network** | **Internet** | **Packet** | Logical IP addresses (IPv4, IPv6) | IPv4, IPv6, ICMP, ARP, OSPF, BGP, EIGRP |
-| **2** | **Data Link** | <br>**Network Access** | **Frame** | Physical MAC addresses (Source / Dest) | Ethernet (802.3), Wi-Fi (802.11), PPP, Switch MAC Table |
-| **1** | **Physical** | | **Bits** | Voltages, light pulses, RF frequencies | Cat6 UTP, RJ-45, Single/Multi-mode Fiber, 802.11 RF |
-
----
-
-## 💻 Cisco IOS Command Quick Reference
-
-### 1. Navigation & Modes
 ```ios
-enable                     ! Enter Privileged EXEC Mode (Prompt becomes: Switch#)
-disable                    ! Exit back to User EXEC Mode (Prompt becomes: Switch>)
-configure terminal         ! Enter Global Configuration Mode (Switch(config)#)
-interface vlan 1           ! Enter Interface Sub-configuration Mode (Switch(config-if)#)
-line console 0             ! Enter Line Sub-configuration Mode (Switch(config-line)#)
-exit                       ! Move back one configuration level
-end                        ! Exit directly to Privileged EXEC Mode (or Ctrl+Z)
+Switch> enable                     ! Enter Privileged EXEC mode
+Switch# disable                    ! Return to User EXEC mode
+Switch# configure terminal         ! Enter Global Configuration mode
+Switch(config)# exit               ! Move back one mode
+Switch(config-if)# end             ! Jump directly to Privileged EXEC mode (or Ctrl+Z)
 ```
 
-### 2. Initial Switch Configuration & Passwords
+- `?` — Show available commands or arguments for the current position.
+- `Tab` — Auto-complete a partially typed command.
+- `Ctrl + Z` — Return directly to Privileged EXEC mode (`Switch#`).
+- `Ctrl + Shift + 6` — Abort a hung ping, traceroute, or DNS lookup.
+- `Up / Down` arrows — Cycle through command history.
+- Prefix any command with `no` to remove or disable it (e.g., `no shutdown`, `no vlan 10`).
+
+---
+
+## 2. Basic Switch Configuration
+
+### 2.1 Hostname & Banner
+
 ```ios
-hostname SW-Floor-1        ! Set unique device hostname
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname SW1
+SW1(config)# banner motd # Authorized access only! #
+```
 
-! Secure Privileged EXEC Mode
-enable secret Class123     ! Set encrypted enable secret password
+### 2.2 Clock, Timezone & NTP
 
-! Secure Console Port (physical access)
-line console 0
- password CiscoConPass
- login
- exit
+> **Note:** On real Cisco IOS and Packet Tracer, `clock set` runs in **Privileged EXEC** mode (`SW1#`), while `clock timezone` runs in **Global Configuration** mode (`SW1(config)#`).
 
-! Secure Virtual Terminal lines (SSH/Telnet access)
-line vty 0 15
- password CiscoVtyPass
- login
- exit
+```ios
+SW1(config)# clock timezone ICT 7
+SW1(config)# ntp server 192.168.1.10             ! Optional: automatic time sync
+SW1(config)# exit
 
-! Encrypt all plaintext passwords in the configuration file
+SW1# clock set 08:30:00 21 DEC 2026              ! Manual date/time (Privileged EXEC)
+SW1# show clock
+```
+
+### 2.3 Passwords & Local User Accounts
+
+```ios
+SW1(config)# enable secret StrongEnablePass!     ! Encrypted privileged EXEC password (preferred)
+SW1(config)# service password-encryption         ! Encrypts plaintext passwords in running-config
+SW1(config)# no ip domain-lookup                 ! Prevents mistyped commands from triggering DNS lookup
+
+! Create a local administrator account (privilege 15 = full access)
+SW1(config)# username admin privilege 15 secret P@ssw0rd123
+```
+
+> Avoid `enable password` in production because it is weaker than `enable secret` (which uses hashing). If both are set, `enable secret` takes precedence.
+
+### 2.4 Console Line Configuration
+
+```ios
+SW1(config)# line console 0
+SW1(config-line)# login local                    ! Authenticate using local username/secret database
+SW1(config-line)# logging synchronous            ! Prevents log messages from interrupting typing
+SW1(config-line)# exec-timeout 5 0               ! Auto-logout after 5 minutes 0 seconds
+SW1(config-line)# exit
+```
+
+*(Alternative without local usernames — password-only console login:)*
+
+```ios
+SW1(config)# line console 0
+SW1(config-line)# password ConsolePass123
+SW1(config-line)# login
+SW1(config-line)# exit
+```
+
+### 2.5 Interface Descriptions & Enabling/Disabling Ports
+
+```ios
+SW1(config)# interface fa0/1
+SW1(config-if)# description Connect to Student PC1
+SW1(config-if)# no shutdown                      ! Enable interface
+SW1(config-if)# exit
+
+! Disable unused ports
+SW1(config)# interface range fa0/21 - 23
+SW1(config-if-range)# description Unused Port
+SW1(config-if-range)# shutdown                   ! Administratively disable
+SW1(config-if-range)# exit
+```
+
+---
+
+## 3. Saving, Backup, Restore & Factory Reset
+
+| File | Storage | Description |
+| :--- | :--- | :--- |
+| `running-config` | RAM | Active configuration; lost on reboot if not saved |
+| `startup-config` | NVRAM | Saved configuration; loaded automatically at boot |
+| `vlan.dat` | Flash | Stores VLAN database on VTP server/client switches |
+
+### 3.1 Save & Verify
+
+```ios
+SW1# copy running-config startup-config          ! Save RAM config to NVRAM
+SW1# write memory                                ! Shorter equivalent (or: wr)
+SW1# show running-config                         ! View active config
+SW1# show startup-config                         ! View saved config
+```
+
+### 3.2 Backup & Restore via TFTP
+
+```ios
+! Verify reachability first
+SW1# ping 192.168.99.50
+
+! Backup running-config to TFTP server (prompts for IP & filename)
+SW1# copy running-config tftp
+
+! Restore config from TFTP server (prompts for IP & filename)
+SW1# copy tftp running-config
+SW1# copy running-config startup-config
+```
+
+### 3.3 Erase / Reset Switch to Factory Defaults
+
+```ios
+SW1# erase startup-config                        ! Delete NVRAM startup configuration
+SW1# delete flash:vlan.dat                       ! Delete stored VLAN database
+SW1# reload                                      ! Reboot switch (answer 'no' if asked to save)
+```
+
+---
+
+## 4. Management VLAN (SVI), Default Gateway & SSH
+
+### 4.1 Management SVI & Default Gateway
+
+A Layer 2 switch does **not** put IP addresses on physical ports; instead, assign an IP address to a Switch Virtual Interface (SVI) for remote management.
+
+```ios
+SW1(config)# vlan 99
+SW1(config-vlan)# name Management
+SW1(config-vlan)# exit
+
+SW1(config)# interface vlan 99
+SW1(config-if)# description Switch Management SVI
+SW1(config-if)# ip address 172.16.2.162 255.255.255.248
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+
+! Required so the switch can be managed from other subnets/VLANs
+SW1(config)# ip default-gateway 172.16.2.161
+```
+
+### 4.2 Enable SSH v2 (Recommended over Telnet)
+
+Prerequisites: a non-default `hostname`, an `ip domain-name`, a local user account, and generated RSA keys.
+
+```ios
+SW1(config)# hostname SW1
+SW1(config)# ip domain-name example.com          ! Newer IOS 16/17 uses: ip domain name example.com
+SW1(config)# username admin privilege 15 secret P@ssw0rd123
+
+SW1(config)# crypto key generate rsa             ! Enter modulus size: 1024 or 2048
+SW1(config)# ip ssh version 2
+SW1(config)# ip ssh time-out 60                  ! Optional: login timeout in seconds
+SW1(config)# ip ssh authentication-retries 3     ! Optional: max login attempts
+
+SW1(config)# line vty 0 15                       ! Switches usually have VTY 0–15 (routers 0–4)
+SW1(config-line)# login local                    ! Use local username/secret
+SW1(config-line)# transport input ssh            ! Allow SSH only (blocks insecure Telnet)
+SW1(config-line)# logging synchronous
+SW1(config-line)# exec-timeout 5 0
+SW1(config-line)# exit
+```
+
+### 4.3 Telnet (Reference Only — Insecure, Plaintext)
+
+```ios
+SW1(config)# line vty 0 15
+SW1(config-line)# login local
+SW1(config-line)# transport input telnet         ! Unencrypted (port 23) — avoid in production
+SW1(config-line)# exit
+```
+
+*(Use `transport input ssh telnet` only if a lab explicitly requires both, or `transport input none` to block all remote VTY access.)*
+
+### 4.4 Test & Verify SSH
+
+```ios
+! From a PC Command Prompt or another Cisco device
+ssh -l admin 172.16.2.162
+
+! On the switch
+SW1# show ip ssh
+SW1# show ssh
+SW1# show ip interface brief
+```
+
+---
+
+## 5. VLANs, Access Ports & Trunking (802.1Q)
+
+### 5.1 Create, Name & Delete VLANs
+
+```ios
+SW1(config)# vlan 10
+SW1(config-vlan)# name Student
+SW1(config-vlan)# exit
+
+SW1(config)# vlan 20
+SW1(config-vlan)# name Teacher
+SW1(config-vlan)# exit
+
+SW1(config)# vlan 30
+SW1(config-vlan)# name Staff
+SW1(config-vlan)# exit
+
+SW1(config)# vlan 99
+SW1(config-vlan)# name Management
+SW1(config-vlan)# exit
+
+! Remove a VLAN
+SW1(config)# no vlan 30
+```
+
+### 5.2 Assign Access Ports
+
+```ios
+! Single access port
+SW1(config)# interface fa0/24
+SW1(config-if)# description Management Port
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 99
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+
+! Range of access ports
+SW1(config)# interface range fa0/1 - 5
+SW1(config-if-range)# description Connect to Student PC
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+SW1(config-if-range)# no shutdown
+SW1(config-if-range)# exit
+
+! Optional: Voice VLAN for IP phone + PC on the same port
+SW1(config)# vlan 150
+SW1(config-vlan)# name Voice
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport voice vlan 150
+SW1(config-if)# exit
+```
+
+### 5.3 Configure 802.1Q Trunk Ports
+
+```ios
+SW1(config)# interface gi0/1
+SW1(config-if)# description Trunk to SW2
+SW1(config-if)# switchport trunk encapsulation dot1q   ! Needed on L3 switches (e.g., 3560); omit on 2960
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 998       ! Optional: dedicated native VLAN, match on BOTH ends
+SW1(config-if)# switchport trunk allowed vlan 10,20,99 ! Restrict VLANs allowed on the trunk
+SW1(config-if)# switchport nonegotiate                 ! Disable DTP auto-negotiation (best practice)
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+```
+
+#### Modifying Allowed VLANs Without Overwriting
+
+```ios
+SW1(config-if)# switchport trunk allowed vlan add 30
+SW1(config-if)# switchport trunk allowed vlan remove 30
+SW1(config-if)# switchport trunk allowed vlan all
+```
+
+### 5.4 Verify VLANs & Trunks
+
+```ios
+SW1# show vlan brief
+SW1# show interfaces trunk
+SW1# show interfaces fa0/1 switchport
+SW1# show interfaces status
+```
+
+---
+
+## 6. Inter-VLAN Routing (Layer 3 Switch & ROAS Reference)
+
+### 6.1 Layer 3 (Multilayer) Switch Using SVIs
+
+```ios
+L3-SW(config)# ip routing                        ! Enable Layer 3 IP routing globally
+
+L3-SW(config)# vlan 10
+L3-SW(config-vlan)# name Teacher
+L3-SW(config-vlan)# exit
+L3-SW(config)# vlan 20
+L3-SW(config-vlan)# name Staff
+L3-SW(config-vlan)# exit
+
+! Create SVIs (these act as the default gateways for each VLAN)
+L3-SW(config)# interface vlan 10
+L3-SW(config-if)# ip address 192.168.10.1 255.255.255.0
+L3-SW(config-if)# no shutdown
+L3-SW(config-if)# exit
+
+L3-SW(config)# interface vlan 20
+L3-SW(config-if)# ip address 192.168.20.1 255.255.255.0
+L3-SW(config-if)# no shutdown
+L3-SW(config-if)# exit
+
+! Optional: Convert a switch port into a routed Layer 3 port (e.g., uplink to router/ISP)
+L3-SW(config)# interface gi0/1
+L3-SW(config-if)# no switchport
+L3-SW(config-if)# ip address 10.0.0.2 255.255.255.252
+L3-SW(config-if)# no shutdown
+L3-SW(config-if)# exit
+
+! Default route toward upstream router
+L3-SW(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1
+```
+
+### 6.2 Router-on-a-Stick (ROAS) — Companion Reference
+
+On the **switch**, configure the link to the router as a trunk (see Section 5.3). On the **router**:
+
+```ios
+Router(config)# interface gi0/0/0.10
+Router(config-subif)# encapsulation dot1Q 10
+Router(config-subif)# ip address 192.168.10.1 255.255.255.0
+Router(config-subif)# exit
+
+Router(config)# interface gi0/0/0.20
+Router(config-subif)# encapsulation dot1Q 20
+Router(config-subif)# ip address 192.168.20.1 255.255.255.0
+Router(config-subif)# exit
+
+Router(config)# interface gi0/0/0
+Router(config-if)# no shutdown                   ! Must enable the physical parent interface
+Router(config-if)# exit
+```
+
+### 6.3 Verify Routing
+
+```ios
+L3-SW# show ip route
+L3-SW# show ip interface brief
+```
+
+---
+
+## 7. DHCP Configuration (Client, Server, Relay & Snooping)
+
+> **Important (Layer 2 vs. Layer 3 / Router):**
+> - **Layer 2 switches** (e.g., Cisco 2960 in Packet Tracer) are normally configured as **DHCP Clients** (for their SVI) and enforce **DHCP Snooping**.
+> - **DHCP Server pools** and **DHCP Relay (`ip helper-address`)** are configured on a **Layer 3 switch** (e.g., 3560/3650) or a **Router**.
+
+### 7.1 Switch as a DHCP Client (Management SVI)
+
+```ios
+SW1(config)# interface vlan 99
+SW1(config-if)# ip address dhcp                  ! Request IPv4 address via DHCP
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+```
+
+### 7.2 DHCP Server Pool (Layer 3 Switch / Router)
+
+```ios
+! 1. Exclude static IPs (gateways, servers, printers, switches) BEFORE/WITH pool creation
+L3-SW(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
+L3-SW(config)# ip dhcp excluded-address 192.168.20.1 192.168.20.10
+
+! 2. Create DHCP pool for VLAN 10
+L3-SW(config)# ip dhcp pool VLAN10_POOL
+L3-SW(dhcp-config)# network 192.168.10.0 255.255.255.0
+L3-SW(dhcp-config)# default-router 192.168.10.1
+L3-SW(dhcp-config)# dns-server 8.8.8.8           ! Or internal DNS server IP (e.g., 192.168.10.5)
+L3-SW(dhcp-config)# domain-name itc.edu.kh       ! Optional: DNS suffix sent to clients
+L3-SW(dhcp-config)# lease 7                      ! Lease duration in days (may be omitted in older PT images)
+L3-SW(dhcp-config)# exit
+
+! 3. Create DHCP pool for VLAN 20
+L3-SW(config)# ip dhcp pool VLAN20_POOL
+L3-SW(dhcp-config)# network 192.168.20.0 255.255.255.0
+L3-SW(dhcp-config)# default-router 192.168.20.1
+L3-SW(dhcp-config)# dns-server 8.8.8.8
+L3-SW(dhcp-config)# domain-name itc.edu.kh
+L3-SW(dhcp-config)# exit
+```
+
+*(Note: To disable the IOS DHCP service completely, run `no service dhcp` in Global Config; re-enable with `service dhcp`.)*
+
+### 7.3 DHCP Relay Agent (`ip helper-address`)
+
+Use when clients and the DHCP server are in **different VLANs/subnets**. Apply on the client VLAN's gateway interface (L3 switch SVI or Router sub-interface).
+
+```ios
+L3-SW(config)# interface vlan 10
+L3-SW(config-if)# ip helper-address 192.168.99.10   ! IP of the centralized DHCP server
+L3-SW(config-if)# exit
+```
+
+### 7.4 DHCP Snooping (Switch Security Against Rogue DHCP Servers)
+
+All ports are **untrusted** by default once snooping is enabled. Mark uplinks toward the legitimate DHCP server (or trunks leading to it) as **trusted**, and rate-limit untrusted access ports.
+
+```ios
+! Global settings
+SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10,20
+SW1(config)# no ip dhcp snooping information option   ! Disables Option 82 (often needed on L2 access switches / PT)
+
+! Trust ONLY the port leading to the legitimate DHCP server / upstream router
+SW1(config)# interface gi0/1
+SW1(config-if)# ip dhcp snooping trust
+SW1(config-if)# exit
+
+! Rate-limit untrusted client ports (packets per second)
+SW1(config)# interface range fa0/1 - 20
+SW1(config-if-range)# ip dhcp snooping limit rate 15
+SW1(config-if-range)# exit
+```
+
+### 7.5 Verify DHCP
+
+```ios
+L3-SW# show ip dhcp binding                      ! Assigned IPs, MACs, and lease expiry
+L3-SW# show ip dhcp pool                         ! Pool utilization and ranges
+L3-SW# show ip dhcp server statistics            ! Packet counters (DISCOVER/OFFER/REQUEST/ACK)
+L3-SW# clear ip dhcp binding *                   ! Clear all dynamic leases (use with care)
+
+SW1# show ip dhcp snooping                       ! Global status and trusted ports
+SW1# show ip dhcp snooping binding               ! Snooping MAC-to-IP-to-VLAN-to-Port table
+```
+
+---
+
+## 8. DNS Configuration
+
+### 8.1 Switch as a DNS Client (Resolve Hostnames from CLI)
+
+```ios
+SW1(config)# ip domain-lookup                    ! Enable DNS lookup (enabled by default)
+SW1(config)# ip domain-name itc.edu.kh           ! Default domain suffix appended to short names
+SW1(config)# ip name-server 8.8.8.8              ! Primary DNS server
+SW1(config)# ip name-server 1.1.1.1              ! Secondary DNS server (or put both on one line)
+```
+
+*(To stop mistyped CLI commands from stalling while attempting DNS lookup, disable lookup instead:)*
+
+```ios
+SW1(config)# no ip domain-lookup
+```
+
+### 8.2 Static Host-to-IP Mapping (Local Hosts Table)
+
+Works even without an external DNS server:
+
+```ios
+SW1(config)# ip host SW2 172.16.2.163
+SW1(config)# ip host R1 172.16.2.161
+SW1(config)# ip host srv1.itc.edu.kh 192.168.10.50
+```
+
+### 8.3 IOS Basic DNS Server (Optional — Router / L3 Switch)
+
+> In Packet Tracer labs, DNS records (A, CNAME, etc.) are normally configured on a **Server-PT → Services → DNS**. On real Cisco IOS routers/L3 switches that support DNS serving:
+
+```ios
+R1(config)# ip dns server                        ! Enable IOS DNS server
+R1(config)# ip host www.itc.edu.kh 192.168.10.50
+R1(config)# ip name-server 8.8.8.8               ! Upstream forwarder for unknown domains
+```
+
+### 8.4 Advertise DNS to Clients via DHCP
+
+```ios
+L3-SW(config)# ip dhcp pool VLAN10_POOL
+L3-SW(dhcp-config)# dns-server 192.168.10.50 8.8.8.8
+L3-SW(dhcp-config)# domain-name itc.edu.kh
+L3-SW(dhcp-config)# exit
+```
+
+### 8.5 Verify & Test DNS
+
+```ios
+SW1# show hosts                                  ! Static & cached host-to-IP mappings
+SW1# ping srv1.itc.edu.kh                        ! Test name resolution + reachability
+SW1# traceroute www.itc.edu.kh
+SW1# clear host *                                ! Clear dynamic DNS cache entries
+
+! On a Windows PC / Packet Tracer PC Command Prompt
+nslookup www.itc.edu.kh
+ipconfig /all
+```
+
+---
+
+## 9. Interface Speed, Duplex & Status
+
+Use matching speed and duplex settings on both ends of a link (or `auto` on both ends) to avoid **duplex mismatches** (late collisions, FCS errors, severe slowdowns).
+
+```ios
+SW1(config)# interface fa0/1
+SW1(config-if)# speed 100                        ! Options depend on port: 10 | 100 | 1000 | auto
+SW1(config-if)# duplex full                      ! Options: full | half | auto
+SW1(config-if)# description Link to PC1 (100/Full)
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+```
+
+### Common Notes
+
+- **FastEthernet (`Fa`)** supports `speed 10 | 100 | auto`.
+- **GigabitEthernet (`Gi`)** typically supports `speed 10 | 100 | 1000 | auto` (some fiber SFPs are fixed `1000`).
+- **Auto-MDIX** (automatic crossover detection, enabled by default on modern Catalyst switches):
+  ```ios
+  SW1(config-if)# speed auto
+  SW1(config-if)# duplex auto
+  SW1(config-if)# mdix auto
+  ```
+- Remember: **Do not** hardcode `full` on one side and leave `auto` on the other — the `auto` side falls back to `half`, creating a duplex mismatch.
+
+### Verify Speed & Duplex
+
+```ios
+SW1# show interfaces status                      ! Summary: Port, Status, VLAN, Duplex, Speed, Type
+SW1# show interfaces fa0/1                       ! Detailed: line/protocol state, speed, duplex, errors, collisions
+SW1# show interfaces fa0/1 status
+SW1# show running-config interface fa0/1
+```
+
+---
+
+## 10. Link Aggregation / EtherChannel (LACP)
+
+Bundles multiple physical links between switches into one logical **Port-Channel** for higher bandwidth and redundancy. All member ports must have matching **speed, duplex, trunk/access mode, native VLAN, and allowed VLANs**.
+
+### 10.1 Configure LACP EtherChannel + Trunk (Both Switches)
+
+```ios
+! 1. Assign physical member interfaces to channel-group 1 using LACP active
+SW1(config)# interface range gi0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1(config-if-range)# no shutdown
+SW1(config-if-range)# exit
+
+! 2. Configure the logical Port-Channel interface as a trunk
+SW1(config)# interface port-channel 1
+SW1(config-if)# description LACP Trunk to SW2
+SW1(config-if)# switchport trunk encapsulation dot1q    ! Omit on 2960 L2 switches
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk allowed vlan 10,20
+SW1(config-if)# exit
+```
+
+*(Repeat identical settings on `SW2`.)*
+
+### 10.2 EtherChannel Modes Quick Table
+
+| Mode | Protocol | Behavior | Valid Peer Modes |
+| :--- | :--- | :--- | :--- |
+| `active` | LACP (IEEE 802.3ad) | Actively negotiates | `active`, `passive` |
+| `passive` | LACP (IEEE 802.3ad) | Waits to negotiate | `active` |
+| `desirable` | PAgP (Cisco) | Actively negotiates | `desirable`, `auto` |
+| `auto` | PAgP (Cisco) | Waits to negotiate | `desirable` |
+| `on` | Static (none) | Forces channel on without negotiation | `on` only |
+
+> Never mix LACP (`active`/`passive`) with PAgP (`desirable`/`auto`) or `on` on opposite ends.
+
+### 10.3 Verify EtherChannel
+
+```ios
+SW1# show etherchannel summary                   ! Look for (SU) = Layer 2 Up, (P) = Bundled in Port-Channel
+SW1# show etherchannel detail
+SW1# show interfaces port-channel 1
+SW1# show interfaces trunk
+```
+
+---
+
+## 11. Switch Security
+
+### 11.1 Device Access & Password Hardening
+
+```ios
+SW1(config)# enable secret StrongEnablePass!
+SW1(config)# service password-encryption
+SW1(config)# security passwords min-length 8     ! Enforce minimum password length (IOS-dependent)
+SW1(config)# login block-for 120 attempts 3 within 60   ! Brute-force lockout (IOS-dependent)
+SW1(config)# banner motd # Authorized access only! #
+
+! Restrict SSH/VTY access to the Management subnet only
+SW1(config)# access-list 10 permit 172.16.2.160 0.0.0.7
+SW1(config)# line vty 0 15
+SW1(config-line)# access-class 10 in
+SW1(config-line)# login local
+SW1(config-line)# transport input ssh
+SW1(config-line)# exec-timeout 5 0
+SW1(config-line)# exit
+```
+
+### 11.2 Port Security (End-Device Access Ports Only)
+
+> **Important:** Apply port security **only on access ports facing end devices** — never on inter-switch trunks or EtherChannel links.
+
+```ios
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access           ! Required before enabling port security
+SW1(config-if)# switchport port-security         ! Enable port security on the interface
+SW1(config-if)# switchport port-security maximum 1
+SW1(config-if)# switchport port-security mac-address sticky
+SW1(config-if)# switchport port-security violation restrict
+SW1(config-if)# exit
+```
+
+*(Static MAC address alternative instead of `sticky`:)*
+
+```ios
+SW1(config-if)# switchport port-security mac-address aaaa.bbbb.cccc
+```
+
+#### Violation Modes Comparison
+
+| Mode | Drops Unauthorized Frames? | Sends Syslog / SNMP Trap? | Shuts Down Port (`err-disabled`)? | Increments Violation Counter? |
+| :--- | :---: | :---: | :---: | :---: |
+| `protect` | Yes | No | No | No |
+| `restrict` | Yes | Yes | No | Yes |
+| `shutdown` *(default)* | Yes | Yes | Yes | Yes |
+
+#### Recover an `err-disabled` Port
+
+```ios
+! Manual recovery
+SW1(config)# interface fa0/1
+SW1(config-if)# shutdown
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+
+! Optional: automatic recovery after 300 seconds
+SW1(config)# errdisable recovery cause psecure-violation
+SW1(config)# errdisable recovery interval 300
+```
+
+#### Verify & Clear Port Security
+
+```ios
+SW1# show port-security
+SW1# show port-security interface fa0/1
+SW1# show port-security address
+SW1# clear port-security sticky                  ! Clears dynamically learned sticky MACs
+```
+
+### 11.3 Unused Ports & Native VLAN Hardening
+
+```ios
+! Park unused ports in a dedicated blackhole VLAN and shut them down
+SW1(config)# vlan 999
+SW1(config-vlan)# name Unused_Ports
+SW1(config-vlan)# exit
+
+SW1(config)# interface range fa0/21 - 23
+SW1(config-if-range)# description Disabled - Unused Port
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 999
+SW1(config-if-range)# switchport nonegotiate
+SW1(config-if-range)# shutdown
+SW1(config-if-range)# exit
+
+! On trunk ports, move native VLAN away from VLAN 1 (use a dedicated VLAN) and disable DTP
+SW1(config)# vlan 998
+SW1(config-vlan)# name Native_Trunk
+SW1(config-vlan)# exit
+SW1(config)# interface gi0/1
+SW1(config-if)# switchport trunk native vlan 998
+SW1(config-if)# switchport nonegotiate
+SW1(config-if)# exit
+```
+
+### 11.4 Spanning Tree Protection (PortFast & BPDU Guard)
+
+Apply on **end-device access ports** so hosts get immediate connectivity (PortFast) and rogue switches plugged into user ports are shut down (BPDU Guard).
+
+```ios
+! Per-interface
+SW1(config)# interface range fa0/1 - 20
+SW1(config-if-range)# spanning-tree portfast
+SW1(config-if-range)# spanning-tree bpduguard enable
+SW1(config-if-range)# exit
+
+! Or globally for all access ports
+SW1(config)# spanning-tree portfast default
+SW1(config)# spanning-tree portfast bpduguard default
+```
+
+### 11.5 Dynamic ARP Inspection (DAI) & DHCP Snooping
+
+DAI prevents ARP spoofing/poisoning by validating ARP packets against the **DHCP Snooping binding table** (configure DHCP Snooping in [Section 7.4](#74-dhcp-snooping-switch-security-against-rogue-dhcp-servers) first).
+
+```ios
+SW1(config)# ip arp inspection vlan 10,20
+
+! Mark uplink/trunk port as trusted
+SW1(config)# interface gi0/1
+SW1(config-if)# ip arp inspection trust
+SW1(config-if)# exit
+
+! Rate-limit untrusted access ports
+SW1(config)# interface range fa0/1 - 20
+SW1(config-if-range)# ip arp inspection limit rate 15
+SW1(config-if-range)# exit
+```
+
+### 11.6 Storm Control & CDP Hardening
+
+```ios
+! Limit broadcast storms on access ports (20% of interface bandwidth)
+SW1(config)# interface range fa0/1 - 20
+SW1(config-if-range)# storm-control broadcast level 20.00
+SW1(config-if-range)# exit
+
+! Disable Cisco Discovery Protocol (CDP) on untrusted ports or globally
+SW1(config)# interface range fa0/1 - 20
+SW1(config-if-range)# no cdp enable
+SW1(config-if-range)# exit
+
+SW1(config)# no cdp run                          ! Global disable (disables CDP on all ports)
+```
+
+---
+
+## 12. Verification, MAC Table & Troubleshooting Cheat Sheet
+
+| Category | Command | Purpose |
+| :--- | :--- | :--- |
+| General | `show running-config` | View active config in RAM |
+| General | `show startup-config` | View saved config in NVRAM |
+| General | `show version` | IOS version, model, uptime, serial |
+| General | `show clock` | Current system date/time |
+| Interfaces | `show ip interface brief` | Quick IP & up/down status of SVIs/ports |
+| Interfaces | `show interfaces status` | Port status, VLAN, duplex, speed, type |
+| Interfaces | `show interfaces fa0/1` | Detailed counters, speed, duplex, errors |
+| MAC / ARP | `show mac address-table` | Learned MAC-to-port-to-VLAN mappings |
+| MAC / ARP | `show mac address-table dynamic` | Dynamically learned MACs only |
+| MAC / ARP | `clear mac address-table dynamic` | Flush dynamic MAC entries |
+| MAC / ARP | `show arp` | IP-to-MAC ARP table |
+| VLAN / Trunk | `show vlan brief` | VLAN IDs, names, and access port membership |
+| VLAN / Trunk | `show interfaces trunk` | Active trunks, native VLAN, allowed VLANs |
+| VLAN / Trunk | `show interfaces fa0/1 switchport` | Access/trunk/DTP operational & admin mode |
+| EtherChannel | `show etherchannel summary` | Port-Channel status and member ports |
+| Routing | `show ip route` | Layer 3 routing table (L3 switch/router) |
+| DHCP | `show ip dhcp binding` | Active DHCP leases (L3 switch/router) |
+| DHCP | `show ip dhcp pool` | DHCP pool stats and ranges |
+| DHCP | `show ip dhcp snooping` | Snooping status & trusted interfaces |
+| DHCP | `show ip dhcp snooping binding` | Learned snooping bindings |
+| DNS | `show hosts` | Static and cached DNS host entries |
+| Security | `show port-security` | Summary of all port-security interfaces |
+| Security | `show port-security interface fa0/1` | Violation mode, max MACs, violation count |
+| Security | `show port-security address` | Static/sticky/dynamic secure MAC list |
+| Security | `show ip ssh` / `show ssh` | SSH version/settings and active sessions |
+| Security | `show ip arp inspection` | DAI status and statistics |
+| Security | `show interfaces err-disabled` | Ports shut down by security/error triggers |
+| Neighbors | `show cdp neighbors` | Directly connected Cisco devices |
+| Connectivity | `ping <ip-or-hostname>` | Test Layer 3 reachability |
+| Connectivity | `traceroute <ip-or-hostname>` | Trace hop-by-hop path |
+
+---
+
+## 13. All-in-One Quick Start Template
+
+Copy, adjust the hostnames, VLANs, interfaces, IPs, and passwords, then paste into Privileged EXEC mode (`SW1#`).
+
+```ios
+configure terminal
+
+! --- Basic ---
+hostname SW1
+! Use "no ip domain-lookup" only if you want to disable DNS resolution for mistyped commands
+clock timezone ICT 7
+banner motd # Authorized access only! #
+enable secret StrongEnablePass!
 service password-encryption
+username admin privilege 15 secret P@ssw0rd123
 
-! Configure Login Legal Banner
-banner motd #
-*************************************************************
-* WARNING: Unauthorized access to this device is prohibited! *
-*************************************************************
-#
-```
+! --- Console ---
+line console 0
+ login local
+ logging synchronous
+ exec-timeout 5 0
+exit
 
-### 3. Switch Virtual Interface (SVI) Management IP
-```ios
-interface vlan 1
- ip address 192.168.1.10 255.255.255.0
+! --- DNS Client ---
+ip domain-lookup
+ip domain-name itc.edu.kh
+ip name-server 8.8.8.8
+
+! --- VLANs ---
+vlan 10
+ name Student
+exit
+vlan 20
+ name Teacher
+exit
+vlan 99
+ name Management
+exit
+vlan 998
+ name Native_Trunk
+exit
+vlan 999
+ name Unused_Ports
+exit
+
+! --- Management SVI & Default Gateway ---
+interface vlan 99
+ description Switch Management
+ ip address 192.168.99.2 255.255.255.0
  no shutdown
- exit
+exit
+ip default-gateway 192.168.99.1
 
-! Configure default gateway for remote network management
-ip default-gateway 192.168.1.1
-```
+! --- SSH v2 ---
+! Note: run "crypto key generate rsa" separately if pasting (it prompts for 1024/2048 modulus)
+crypto key generate rsa
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ logging synchronous
+ exec-timeout 5 0
+exit
 
-### 4. Configuration Saving & Maintenance
-```ios
-copy running-config startup-config   ! Save RAM changes into NVRAM
-show running-config                  ! View active running configuration
-show startup-config                  ! View startup configuration stored in NVRAM
-erase startup-config                 ! Erase startup configuration
-reload                               ! Reboot the device
-```
+! --- Access Ports + Speed/Duplex + Port Security + PortFast/BPDU Guard ---
+interface range fa0/1 - 10
+ description Student PCs
+ switchport mode access
+ switchport access vlan 10
+ speed 100
+ duplex full
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
 
-### 5. Verification & Troubleshooting Commands
-```ios
-show ip interface brief              ! Status of interfaces (IP, Status, Protocol)
-show interfaces                      ! Detailed interface statistics, duplex, speed
-show mac address-table               ! View learned MAC address table entries
-show version                         ! View IOS version, hardware model, uptime, config-register
-ping <ip-address>                    ! Verify L3 reachability
-traceroute <ip-address>              ! Trace multi-hop network path
+interface range fa0/11 - 20
+ description Teacher PCs
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+
+interface fa0/24
+ description Management PC
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+exit
+
+! --- Unused Ports ---
+interface range fa0/21 - 23
+ description Unused
+ switchport mode access
+ switchport access vlan 999
+ switchport nonegotiate
+ shutdown
+exit
+
+! --- LACP Trunk Uplink ---
+interface range gi0/1 - 2
+ channel-group 1 mode active
+ no shutdown
+exit
+interface port-channel 1
+ description LACP Trunk to SW2
+ switchport mode trunk
+ switchport trunk native vlan 998
+ switchport trunk allowed vlan 10,20,99
+ switchport nonegotiate
+exit
+
+! --- DHCP Snooping ---
+ip dhcp snooping
+ip dhcp snooping vlan 10,20
+no ip dhcp snooping information option
+interface port-channel 1
+ ip dhcp snooping trust
+exit
+interface range fa0/1 - 20
+ ip dhcp snooping limit rate 15
+exit
+
+end
+clock set 08:30:00 21 DEC 2026
+copy running-config startup-config
 ```
 
 ---
 
-## 🧪 Hands-On Labs & Packet Tracer Checklist
+# Router Configuration Commands
 
-Use this checklist to track your practical lab progress throughout the semester:
+## 1. CLI Modes & Navigation
 
-- [ ] **M1 — Packet Tracer:** *Network Representation* (Explore topologies and device roles)
-- [ ] **M1 — Lab:** *Researching IT and Networking Job Opportunities*
-- [ ] **M2 — Packet Tracer:** *Navigate the IOS* (CLI command modes, help system, hotkeys)
-- [ ] **M2 — Lab:** *Navigate the IOS by Using Tera Term for Console Access*
-- [ ] **M2 — Packet Tracer:** *Configure Initial Switch Settings* (Hostname, passwords, MOTD)
-- [ ] **M2 — Packet Tracer:** *Implement Basic Connectivity* (SVI IP setup, end device ping)
-- [ ] **M3 — Lab:** *Researching Networking Standards* (IEEE, IETF, ISO)
-- [ ] **M3 — Packet Tracer:** *Investigate TCP/IP and OSI Models in Action* (Simulation mode PDUs)
-- [ ] **M3 — Lab:** *Install Wireshark & View Network Traffic* (Packet capture analysis)
-- [ ] **M4 — Packet Tracer:** *Connect a Wired and Wireless LAN*
-- [ ] **M4 — Lab:** *View Wired and Wireless NIC Information*
-- [ ] **M4 — Packet Tracer:** *Connect the Physical Layer* (Selecting cable media types)
-- [ ] **M5 — Self-Study:** *Binary, Decimal, and Hexadecimal Number Conversions Drill*
-- [ ] **M7 — Lab:** *Use Wireshark to Examine Ethernet Frames*
-- [ ] **M7 — Lab:** *View Network Device MAC Addresses*
-- [ ] **M7 — Lab:** *View the Switch MAC Address Table on Cisco Switch*
-- [ ] **M8 — Packet Tracer / Lab:** *Inspect IPv4 & IPv6 Packet Headers and Host Routing Tables*
+| Mode | Prompt | Enter Command |
+| :--- | :--- | :--- |
+| User EXEC | `Router>` | Default after login |
+| Privileged EXEC | `Router#` | `enable` |
+| Global Configuration | `Router(config)#` | `configure terminal` (`conf t`) |
+| Interface Configuration | `Router(config-if)#` | `interface gi0/0/0` |
+| Sub-Interface Configuration | `Router(config-subif)#` | `interface gi0/0/0.10` |
+| Line Configuration | `Router(config-line)#` | `line console 0` / `line vty 0 4` |
+| Router Protocol Configuration | `Router(config-router)#` | `router rip` |
+| DHCP Pool Configuration | `Router(dhcp-config)#` | `ip dhcp pool POOL_NAME` |
+
+### Navigation & Shortcuts
+
+```ios
+Router> enable                     ! Enter Privileged EXEC mode
+Router# disable                    ! Return to User EXEC mode
+Router# configure terminal         ! Enter Global Configuration mode
+Router(config)# exit               ! Move back one mode
+Router(config-if)# end             ! Jump directly to Privileged EXEC mode (or Ctrl+Z)
+```
+
+- `?` — Show available commands or arguments for the current position.
+- `Tab` — Auto-complete a partially typed command.
+- `Ctrl + Z` — Return directly to Privileged EXEC mode (`Router#`).
+- `Ctrl + Shift + 6` — Abort a hung ping, traceroute, or DNS lookup.
+- `Up / Down` arrows — Cycle through command history.
+- Prefix any command with `no` to remove or disable it (e.g., `no shutdown`, `no ip route ...`).
 
 ---
 
-## 🛠️ Recommended Software & Tools
+## 2. Basic Router Configuration
 
-* **Cisco Packet Tracer (v8.x+):** Essential network simulation and visualization tool used for network topology design, protocol inspection, and Cisco CLI practice.
-* **Wireshark:** Industry-standard packet analyzer used to capture and inspect live network frames and protocol headers.
-* **PuTTY / Tera Term:** Serial and SSH/Telnet terminal clients used to connect to real Cisco equipment via console cable.
-* **Windows Terminal / Command Prompt:** Native tools for connectivity troubleshooting:
-  * `ping <destination>` — Test ICMP connectivity
-  * `tracert <destination>` — Trace hop-by-hop path
-  * `ipconfig /all` — Display complete host NIC IP and MAC configuration
-  * `netstat -r` / `route print` — Display host routing table
-  * `arp -a` — View local ARP cache (IP-to-MAC resolution table)
+### 2.1 Hostname & Banner
+
+```ios
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# banner motd # Authorized users only! #
+```
+
+### 2.2 Clock, Timezone & NTP
+
+> **Note:** On real Cisco IOS and Packet Tracer, `clock set` runs in **Privileged EXEC** mode (`R1#`), while `clock timezone` runs in **Global Configuration** mode (`R1(config)#`).
+
+```ios
+R1(config)# clock timezone ICT 7
+R1(config)# ntp server 192.168.10.10             ! Optional: automatic time sync
+R1(config)# exit
+
+R1# clock set 08:30:00 21 DEC 2026               ! Manual date/time (Privileged EXEC)
+R1# show clock
+```
+
+### 2.3 Passwords & Local User Accounts
+
+```ios
+R1(config)# enable secret StrongEnablePass!      ! Encrypted privileged EXEC password (preferred)
+R1(config)# service password-encryption          ! Encrypts plaintext passwords in running-config
+R1(config)# no ip domain-lookup                  ! Prevents mistyped commands from triggering DNS lookup
+
+! Create a local administrator account (privilege 15 = full access)
+R1(config)# username admin privilege 15 secret P@ssw0rd123
+```
+
+> Avoid `enable password` because it uses weaker protection than `enable secret`. If both are set, `enable secret` takes precedence.
+
+### 2.4 Console Line Configuration
+
+```ios
+R1(config)# line console 0
+R1(config-line)# login local                     ! Authenticate using local username/secret database
+R1(config-line)# logging synchronous             ! Prevents log messages from interrupting typing
+R1(config-line)# exec-timeout 5 0                ! Auto-logout after 5 minutes 0 seconds
+R1(config-line)# exit
+```
+
+*(Alternative password-only console login:)*
+
+```ios
+R1(config)# line console 0
+R1(config-line)# password ConsolePass123
+R1(config-line)# login
+R1(config-line)# exit
+```
+
+---
+
+## 3. Saving, Backup, Restore & Factory Reset
+
+| File | Storage | Description |
+| :--- | :--- | :--- |
+| `running-config` | RAM | Active configuration; lost on reboot if not saved |
+| `startup-config` | NVRAM | Saved configuration; loaded automatically at boot |
+
+### 3.1 Save & Verify
+
+```ios
+R1# copy running-config startup-config           ! Save RAM config to NVRAM
+R1# write memory                                 ! Shorter equivalent (or: wr)
+R1# show running-config                          ! View active config
+R1# show startup-config                          ! View saved config
+```
+
+### 3.2 Backup & Restore via TFTP
+
+```ios
+! Verify reachability first
+R1# ping 192.168.10.50
+
+! Backup running-config to TFTP server (prompts for IP & filename)
+R1# copy running-config tftp
+
+! Restore config from TFTP server (prompts for IP & filename)
+R1# copy tftp running-config
+R1# copy running-config startup-config
+```
+
+### 3.3 Erase / Reset Router to Factory Defaults
+
+```ios
+R1# erase startup-config                         ! Delete NVRAM startup configuration
+R1# reload                                       ! Reboot router (answer 'no' if asked to save)
+```
+
+---
+
+## 4. Remote Access via SSH (and Telnet Reference)
+
+Prerequisites: a non-default `hostname`, an `ip domain-name`, a local user account, and generated RSA keys.
+
+### 4.1 Enable SSH v2 (Recommended)
+
+```ios
+R1(config)# hostname R1
+R1(config)# ip domain-name example.com           ! Newer IOS 16/17 uses: ip domain name example.com
+R1(config)# username admin privilege 15 secret P@ssw0rd123
+
+R1(config)# crypto key generate rsa              ! Enter modulus size: 1024 or 2048
+R1(config)# ip ssh version 2
+R1(config)# ip ssh time-out 60                   ! Optional: login timeout in seconds
+R1(config)# ip ssh authentication-retries 3      ! Optional: max login attempts
+
+R1(config)# line vty 0 4                         ! Routers typically have VTY lines 0–4
+R1(config-line)# login local                     ! Authenticate against local user database
+R1(config-line)# transport input ssh             ! Allow SSH only (blocks insecure Telnet)
+R1(config-line)# logging synchronous
+R1(config-line)# exec-timeout 5 0
+R1(config-line)# exit
+```
+
+### 4.2 Telnet (Reference Only — Insecure, Plaintext)
+
+```ios
+R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# transport input telnet          ! Unencrypted (port 23) — avoid in production
+R1(config-line)# exit
+```
+
+### 4.3 Test & Verify SSH
+
+```ios
+! From a PC Command Prompt or another Cisco device
+ssh -l admin 192.168.10.1
+
+! On the router
+R1# show ip ssh
+R1# show ssh
+```
+
+---
+
+## 5. Router Interfaces (Physical, Speed/Duplex & Loopback)
+
+> **Interface Naming:** ISR 4321/4331 routers use 3-part names (`Gi0/0/0`, `Gi0/0/1`); older 1941/2911 models use 2-part names (`Gi0/0`, `Gi0/1`). Unlike switch ports, router interfaces are **administratively down by default** and require `no shutdown`.
+
+### 5.1 Configure Physical LAN & WAN Interfaces
+
+```ios
+! LAN Interface (e.g., Teacher Network)
+R1(config)# interface gi0/0/0
+R1(config-if)# description Connect to Teacher Switch
+R1(config-if)# ip address 192.168.2.1 255.255.255.128
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+! LAN Interface (e.g., Student Network)
+R1(config)# interface gi0/0/1
+R1(config-if)# description Connect to Student Switch
+R1(config-if)# ip address 192.168.0.1 255.255.254.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+! Disable an unused interface
+R1(config)# interface gi0/0/2
+R1(config-if)# description Unused Interface
+R1(config-if)# shutdown
+R1(config-if)# exit
+```
+
+### 5.2 Speed, Duplex & Loopback Interface
+
+```ios
+! Match speed/duplex on both ends (or leave auto on both ends)
+R1(config)# interface gi0/0/0
+R1(config-if)# speed 1000                        ! Options depend on port: 10 | 100 | 1000 | auto
+R1(config-if)# duplex full                       ! Options: full | half | auto
+R1(config-if)# exit
+
+! Virtual Loopback interface (useful for testing and router ID)
+R1(config)# interface loopback 0
+R1(config-if)# description Router Management / Loopback
+R1(config-if)# ip address 10.255.255.1 255.255.255.255
+R1(config-if)# exit
+```
+
+### 5.3 Verify Interfaces
+
+```ios
+R1# show ip interface brief                      ! Quick IP & Layer 1/2 status
+R1# show interfaces gi0/0/0                      ! Detailed stats, speed, duplex, errors
+R1# show interfaces status                       ! Summary table (IOS-dependent on routers)
+```
+
+---
+
+## 6. Inter-VLAN Routing (Router-on-a-Stick)
+
+One physical router interface carries multiple VLANs over an **802.1Q trunk** to the switch using logical sub-interfaces. Each sub-interface IP serves as the default gateway for its VLAN.
+
+> **Prerequisite:** Configure the connected switch port as a trunk allowing all required VLANs (see Switch Reference, Section 5.3).
+
+### 6.1 Configure Sub-Interfaces
+
+```ios
+! VLAN 10 Sub-Interface (Teacher)
+R1(config)# interface gi0/0/0.10
+R1(config-subif)# description Gateway for VLAN 10 (Teacher)
+R1(config-subif)# encapsulation dot1Q 10
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
+R1(config-subif)# exit
+
+! VLAN 20 Sub-Interface (Staff)
+R1(config)# interface gi0/0/0.20
+R1(config-subif)# description Gateway for VLAN 20 (Staff)
+R1(config-subif)# encapsulation dot1Q 20
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+R1(config-subif)# exit
+
+! Optional: Dedicated Native VLAN Sub-Interface (must match switch trunk native vlan)
+R1(config)# interface gi0/0/0.998
+R1(config-subif)# description Native VLAN 998
+R1(config-subif)# encapsulation dot1Q 998 native
+R1(config-subif)# exit
+
+! Enable the physical parent interface
+R1(config)# interface gi0/0/0
+R1(config-if)# description 802.1Q Trunk to SW1
+R1(config-if)# no shutdown
+R1(config-if)# exit
+```
+
+### 6.2 Verify Router-on-a-Stick
+
+```ios
+R1# show ip interface brief
+R1# show ip route
+```
+
+---
+
+## 7. Static, Default & Basic Dynamic Routing (RIPv2)
+
+### 7.1 Static Route & Default Route
+
+```ios
+! Static route using next-hop IP address (recommended on Ethernet links)
+R1(config)# ip route 192.168.30.0 255.255.255.0 10.0.0.2
+
+! Default route (Gateway of Last Resort toward ISP / core router)
+R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1
+
+! Floating static backup route (higher administrative distance = 5)
+R1(config)# ip route 192.168.30.0 255.255.255.0 10.0.1.2 5
+
+! Remove a static route
+R1(config)# no ip route 192.168.30.0 255.255.255.0 10.0.0.2
+```
+
+### 7.2 Basic Dynamic Routing — RIPv2 (Quick Reference)
+
+```ios
+R1(config)# router rip
+R1(config-router)# version 2                     ! Supports VLSM / subnet masks
+R1(config-router)# no auto-summary               ! Disable classful summarization
+R1(config-router)# network 192.168.10.0
+R1(config-router)# network 10.0.0.0
+R1(config-router)# passive-interface gi0/0/0     ! Do not advertise updates toward user LANs
+R1(config-router)# default-information originate ! Optional: advertise default route to peers
+R1(config-router)# exit
+```
+
+### 7.3 Verify Routing
+
+```ios
+R1# show ip route
+R1# show ip route static
+R1# show ip protocols
+```
+
+---
+
+## 8. DHCP Configuration (Client, Server Pools & Relay)
+
+### 8.1 Router Interface as a DHCP Client (ISP / WAN Link)
+
+```ios
+R1(config)# interface gi0/0/1
+R1(config-if)# description WAN Uplink (DHCP)
+R1(config-if)# ip address dhcp                   ! Obtain IPv4 address & gateway from ISP
+R1(config-if)# no shutdown
+R1(config-if)# exit
+```
+
+### 8.2 DHCP Server Pools
+
+```ios
+! 1. Exclude static IPs (gateways, servers, printers, switches)
+R1(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
+R1(config)# ip dhcp excluded-address 192.168.20.1 192.168.20.10
+
+! 2. Create DHCP pool for VLAN 10
+R1(config)# ip dhcp pool VLAN10_POOL
+R1(dhcp-config)# network 192.168.10.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.10.1
+R1(dhcp-config)# dns-server 8.8.8.8              ! Or internal DNS server (e.g., 192.168.10.50)
+R1(dhcp-config)# domain-name itc.edu.kh          ! Optional: DNS domain suffix
+R1(dhcp-config)# lease 7                         ! Lease duration in days (may be omitted in older PT)
+R1(dhcp-config)# exit
+
+! 3. Create DHCP pool for VLAN 20
+R1(config)# ip dhcp pool VLAN20_POOL
+R1(dhcp-config)# network 192.168.20.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.20.1
+R1(dhcp-config)# dns-server 8.8.8.8
+R1(dhcp-config)# domain-name itc.edu.kh
+R1(dhcp-config)# exit
+```
+
+*(Disable/enable IOS DHCP service globally with `no service dhcp` / `service dhcp`.)*
+
+### 8.3 DHCP Relay Agent (`ip helper-address`)
+
+Apply on the client subnet's router interface or sub-interface when the DHCP server resides on another network.
+
+```ios
+R1(config)# interface gi0/0/0.10
+R1(config-subif)# ip helper-address 192.168.99.10 ! Forward DHCP broadcasts to central server
+R1(config-subif)# exit
+```
+
+### 8.4 Verify DHCP
+
+```ios
+R1# show ip dhcp binding                         ! Active leases (IP, MAC, expiry)
+R1# show ip dhcp pool                            ! Pool utilization and ranges
+R1# show ip dhcp server statistics               ! Packet counters (DISCOVER/OFFER/REQUEST/ACK)
+R1# clear ip dhcp binding *                      ! Clear all dynamic leases (use with care)
+```
+
+---
+
+## 9. DNS Configuration
+
+### 9.1 Router as a DNS Client
+
+```ios
+R1(config)# ip domain-lookup                     ! Enable DNS lookup (enabled by default)
+R1(config)# ip domain-name itc.edu.kh            ! Default domain suffix
+R1(config)# ip name-server 8.8.8.8               ! Primary DNS server
+R1(config)# ip name-server 1.1.1.1               ! Secondary DNS server
+```
+
+*(To prevent mistyped CLI commands from stalling on DNS lookup, disable it with `no ip domain-lookup`.)*
+
+### 9.2 Static Host-to-IP Mapping
+
+```ios
+R1(config)# ip host SW1 192.168.99.2
+R1(config)# ip host www.itc.edu.kh 192.168.10.50
+```
+
+### 9.3 IOS Basic DNS Server (Optional)
+
+> In Packet Tracer, DNS records (A, CNAME, etc.) are normally configured on **Server-PT → Services → DNS**. On real Cisco IOS routers that support serving DNS:
+
+```ios
+R1(config)# ip dns server                        ! Enable DNS server on the router
+R1(config)# ip host www.itc.edu.kh 192.168.10.50
+R1(config)# ip name-server 8.8.8.8               ! Upstream DNS forwarder
+```
+
+### 9.4 Verify & Test DNS
+
+```ios
+R1# show hosts                                   ! Static & cached host entries
+R1# ping www.itc.edu.kh
+R1# traceroute www.itc.edu.kh
+R1# clear host *                                 ! Flush dynamic DNS cache
+
+! On a Windows / Packet Tracer PC Command Prompt
+nslookup www.itc.edu.kh
+ipconfig /all
+```
+
+---
+
+## 10. NAT/PAT & Basic Access Control Lists (ACLs)
+
+### 10.1 PAT (NAT Overload — Many Private IPs Share One Public IP)
+
+```ios
+! 1. Mark inside (LAN) and outside (WAN) interfaces
+R1(config)# interface gi0/0/0
+R1(config-if)# ip nat inside
+R1(config-if)# exit
+
+R1(config)# interface gi0/0/1
+R1(config-if)# ip nat outside
+R1(config-if)# exit
+
+! 2. Define which internal subnet(s) may be translated
+R1(config)# access-list 1 permit 192.168.0.0 0.0.255.255
+
+! 3. Enable PAT overloading on the WAN interface
+R1(config)# ip nat inside source list 1 interface gi0/0/1 overload
+```
+
+*(Static NAT for publishing an internal server:)*
+
+```ios
+R1(config)# ip nat inside source static 192.168.10.50 203.0.113.10
+```
+
+### 10.2 Standard & Extended ACLs
+
+> **Placement Tip:** Place **Standard ACLs** close to the *destination*; place **Extended ACLs** close to the *source*. Every ACL ends with an implicit `deny any`.
+
+```ios
+! Named Standard ACL — allow only Management subnet to reach VTY/SSH
+R1(config)# ip access-list standard MGMT_ONLY
+R1(config-std-nacl)# permit 192.168.99.0 0.0.0.255
+R1(config-std-nacl)# deny any log
+R1(config-std-nacl)# exit
+
+! Named Extended ACL — block Telnet from VLAN 10 while permitting all other IP traffic
+R1(config)# ip access-list extended BLOCK_TELNET
+R1(config-ext-nacl)# deny tcp 192.168.10.0 0.0.0.255 any eq 23
+R1(config-ext-nacl)# permit ip any any
+R1(config-ext-nacl)# exit
+
+! Apply Extended ACL inbound on VLAN 10 sub-interface
+R1(config)# interface gi0/0/0.10
+R1(config-subif)# ip access-group BLOCK_TELNET in
+R1(config-subif)# exit
+```
+
+### 10.3 Verify NAT & ACLs
+
+```ios
+R1# show ip nat translations
+R1# show ip nat statistics
+R1# clear ip nat translation *
+R1# show access-lists
+```
+
+---
+
+## 11. Router Security & Hardening
+
+```ios
+! Strong passwords & brute-force login protection (IOS-dependent)
+R1(config)# enable secret StrongEnablePass!
+R1(config)# service password-encryption
+R1(config)# security passwords min-length 8
+R1(config)# login block-for 120 attempts 3 within 60
+R1(config)# banner motd # Authorized users only! #
+
+! Restrict VTY remote access to Management subnet + SSH v2 only
+R1(config)# line vty 0 4
+R1(config-line)# access-class MGMT_ONLY in
+R1(config-line)# login local
+R1(config-line)# transport input ssh
+R1(config-line)# exec-timeout 5 0
+R1(config-line)# exit
+
+! Disable unnecessary management services & CDP on WAN/untrusted links
+R1(config)# no ip http server
+R1(config)# no ip http secure-server
+
+R1(config)# interface gi0/0/1
+R1(config-if)# no cdp enable
+R1(config-if)# exit
+```
+
+*(To disable CDP globally across the entire router: `no cdp run`.)*
+
+---
+
+## 12. Verification & Troubleshooting Cheat Sheet
+
+| Category | Command | Purpose |
+| :--- | :--- | :--- |
+| General | `show running-config` | View active config in RAM |
+| General | `show startup-config` | View saved config in NVRAM |
+| General | `show version` | IOS version, model, uptime, interfaces |
+| General | `show clock` | Current system date/time |
+| Interfaces | `show ip interface brief` | Quick IP & up/up status of all interfaces |
+| Interfaces | `show interfaces gi0/0/0` | Detailed stats, speed, duplex, errors |
+| Routing | `show ip route` | Full IPv4 routing table |
+| Routing | `show ip route static` | Static routes only |
+| Routing | `show ip protocols` | Active dynamic routing protocols |
+| ARP | `show arp` | IP-to-MAC ARP table |
+| DHCP | `show ip dhcp binding` | Active DHCP client leases |
+| DHCP | `show ip dhcp pool` | Pool ranges and utilization |
+| DHCP | `show ip dhcp server statistics` | DHCP message counters |
+| DNS | `show hosts` | Static & cached DNS host mappings |
+| NAT | `show ip nat translations` | Active NAT/PAT translation table |
+| NAT | `show ip nat statistics` | NAT hits, misses, and pool info |
+| ACL | `show access-lists` | ACL rules and packet match counters |
+| Security | `show ip ssh` / `show ssh` | SSH version/settings and active sessions |
+| Neighbors | `show cdp neighbors` | Directly connected Cisco devices |
+| Connectivity | `ping <ip-or-hostname>` | Test Layer 3 reachability |
+| Connectivity | `traceroute <ip-or-hostname>` | Trace hop-by-hop routing path |
+
+---
+
+## 13. All-in-One Quick Start Template
+
+Copy, adjust hostnames, sub-interfaces, IPs, and credentials, then paste into Privileged EXEC mode (`R1#`).
+
+```ios
+configure terminal
+
+! --- Basic ---
+hostname R1
+! Use "no ip domain-lookup" only if you want to disable DNS lookup for mistyped commands
+clock timezone ICT 7
+banner motd # Authorized users only! #
+enable secret StrongEnablePass!
+service password-encryption
+username admin privilege 15 secret P@ssw0rd123
+
+! --- Console ---
+line console 0
+ login local
+ logging synchronous
+ exec-timeout 5 0
+exit
+
+! --- DNS Client ---
+ip domain-lookup
+ip domain-name itc.edu.kh
+ip name-server 8.8.8.8
+
+! --- SSH v2 ---
+! Note: run "crypto key generate rsa" separately if pasting (it prompts for 1024/2048 modulus)
+crypto key generate rsa
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ logging synchronous
+ exec-timeout 5 0
+exit
+
+! --- Router-on-a-Stick LAN Sub-Interfaces ---
+interface gi0/0/0.10
+ description VLAN 10 Student Gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ ip nat inside
+exit
+
+interface gi0/0/0.20
+ description VLAN 20 Teacher Gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ ip nat inside
+exit
+
+interface gi0/0/0.99
+ description VLAN 99 Management Gateway
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+ ip nat inside
+exit
+
+interface gi0/0/0.998
+ description Native VLAN 998
+ encapsulation dot1Q 998 native
+exit
+
+interface gi0/0/0
+ description 802.1Q Trunk to SW1
+ no shutdown
+exit
+
+! --- WAN Interface, Default Route & PAT ---
+interface gi0/0/1
+ description WAN Uplink
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no cdp enable
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip nat inside source list 1 interface gi0/0/1 overload
+
+! --- DHCP Server Pools ---
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+
+ip dhcp pool VLAN10_POOL
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ domain-name itc.edu.kh
+exit
+
+ip dhcp pool VLAN20_POOL
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+ domain-name itc.edu.kh
+exit
+
+! --- Security & Hardening ---
+ip access-list standard MGMT_ONLY
+ permit 192.168.99.0 0.0.0.255
+ deny any log
+exit
+
+line vty 0 4
+ access-class MGMT_ONLY in
+exit
+
+no ip http server
+no ip http secure-server
+
+end
+clock set 08:30:00 21 DEC 2026
+copy running-config startup-config
+```

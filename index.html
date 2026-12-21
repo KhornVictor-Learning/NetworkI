@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networks I — Cisco Switch &amp; Router Commands</title>
+  <meta
+    name="description"
+    content="Neo-Brutalist Cisco IOS Command Reference for Networks I. Choose Switch or Router configuration commands."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-body" data-device="home">
+  <div class="landing-shell">
+    <main class="landing-hero">
+      <!-- Corner pastel washes matching ui.png -->
+      <div class="hero-corner-bl" aria-hidden="true"></div>
+      <div class="hero-corner-tr" aria-hidden="true"></div>
+
+      <!-- Floating Neo-Brutalist geometric confetti shapes -->
+      <span class="shape shape-square-orange" aria-hidden="true"></span>
+      <span class="shape shape-square-teal" aria-hidden="true"></span>
+      <span class="shape shape-square-purple" aria-hidden="true"></span>
+      <span class="shape shape-square-yellow" aria-hidden="true"></span>
+      <span class="shape shape-diamond-teal" aria-hidden="true"></span>
+      <span class="shape shape-diamond-pink" aria-hidden="true"></span>
+      <span class="shape shape-star-yellow" aria-hidden="true">✦</span>
+      <span class="shape shape-star-coral" aria-hidden="true">✦</span>
+      <span class="shape shape-sparkle-dark" aria-hidden="true">✧</span>
+
+      <!-- Topbar -->
+      <div class="landing-topbar">
+        <div class="dot-palette" aria-hidden="true">
+          <span class="dot dot-coral"></span>
+          <span class="dot dot-purple"></span>
+          <span class="dot dot-teal"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-sky"></span>
+          <span class="dot dot-peach"></span>
+        </div>
+
+        <div class="hero-source-badge" title="Single source markdown">
+          <span class="status-dot"></span>
+          <span>readme.md</span>
+        </div>
+      </div>
+
+      <!-- Center Header -->
+      <div class="landing-center">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </div>
+
+        <h1 class="landing-title">Networks I Commands</h1>
+        <p class="landing-subtitle">Cisco IOS Reference · Pick a device to start</p>
+
+        <div class="hero-pills">
+          <span class="pill pill-white">Basic → Security</span>
+          <span class="pill pill-teal">26 Sections</span>
+          <span class="pill pill-yellow">Packet Tracer Ready</span>
+        </div>
+      </div>
+
+      <!-- Two Primary Device Choice Buttons -->
+      <div class="choice-grid" role="navigation" aria-label="Choose device reference">
+        <a href="switch.html" class="choice-card choice-switch">
+          <div class="choice-card-top">
+            <span class="choice-icon-box bg-teal" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="10" rx="2"></rect>
+                <line x1="6" y1="11" x2="6" y2="13"></line>
+                <line x1="10" y1="11" x2="10" y2="13"></line>
+                <line x1="14" y1="11" x2="14" y2="13"></line>
+                <line x1="18" y1="11" x2="18" y2="13"></line>
+              </svg>
+            </span>
+            <span class="choice-count pill pill-yellow">13 Sections</span>
+          </div>
+
+          <h2 class="choice-heading">Switch</h2>
+          <p class="choice-desc">
+            Layer 2 &amp; Layer 3 switch commands from CLI setup to VLANs, trunking, DHCP snooping, DNS, speed/duplex, LACP, and port security.
+          </p>
+
+          <div class="choice-tags">
+            <span class="mini-tag">VLAN &amp; Trunk</span>
+            <span class="mini-tag">DHCP / DNS</span>
+            <span class="mini-tag">Duplex</span>
+            <span class="mini-tag">LACP</span>
+            <span class="mini-tag">Port Security</span>
+          </div>
+
+          <span class="choice-cta bg-teal">
+            <span>Open Switch Commands</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a href="router.html" class="choice-card choice-router">
+          <div class="choice-card-top">
+            <span class="choice-icon-box bg-purple" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#181818" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+                <polyline points="13 9 16 12 13 15"></polyline>
+                <line x1="12" y1="5" x2="12" y2="8"></line>
+                <line x1="12" y1="16" x2="12" y2="19"></line>
+              </svg>
+            </span>
+            <span class="choice-count pill pill-yellow">13 Sections</span>
+          </div>
+
+          <h2 class="choice-heading">Router</h2>
+          <p class="choice-desc">
+            Cisco router commands from basic setup and SSH to physical &amp; sub-interfaces (ROAS), static/RIPv2 routing, DHCP pools, DNS, NAT/PAT, and ACLs.
+          </p>
+
+          <div class="choice-tags">
+            <span class="mini-tag">ROAS</span>
+            <span class="mini-tag">Static / RIPv2</span>
+            <span class="mini-tag">DHCP Pools</span>
+            <span class="mini-tag">DNS</span>
+            <span class="mini-tag">NAT &amp; ACLs</span>
+          </div>
+
+          <span class="choice-cta bg-purple">
+            <span>Open Router Commands</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Footer strip -->
+      <div class="landing-footer">
+        <span class="landing-footer-note">I4-GIC-A · Bold borders · Hard shadows · One-click copy</span>
+        <button type="button" class="neo-btn neo-btn-white neo-btn-sm" id="landingDownloadBtn">
+          <span aria-hidden="true">↓</span>
+          <span>Download readme.md</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="toastText">Downloaded!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

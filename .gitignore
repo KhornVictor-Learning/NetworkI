@@ -8,6 +8,8 @@
 *.docm
 *.dotx
 *.dotm
+*.pkt
+*.png
 
 # Microsoft PowerPoint
 *.ppt
@@ -16,6 +18,7 @@
 *.potx
 *.potm
 *.ppsx
+*.ppsm
 
 # Microsoft Excel
 *.xls
